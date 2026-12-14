@@ -5,7 +5,20 @@ on:
   workflow_dispatch:
 
 jobs:
-  build:
+  build-linux:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: randomblock1/theos-action@main
+      - name: Build
+        run: make FINALPACKAGE=1 ARCHS="arm64"
+      - name: Upload dylib
+        uses: actions/upload-artifact@v4
+        with:
+          name: FileImportFix-arm64
+          path: .theos/obj/*.dylib
+
+  build-macos:
     runs-on: macos-latest
     steps:
       - uses: actions/checkout@v4
